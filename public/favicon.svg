@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" role="img" aria-label="춤추는 고양이">
+  <!-- 꼬리 -->
+  <g class="cat-tail">
+    <path d="M140 185 C185 180 190 130 165 115" fill="none" stroke="#f4a261" stroke-width="14" stroke-linecap="round"/>
+    <path d="M168 122 C176 128 178 136 176 142" fill="none" stroke="#e07a3f" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- 몸통 -->
+  <g class="cat-body">
+    <ellipse cx="100" cy="175" rx="48" ry="50" fill="#f4a261"/>
+    <ellipse cx="100" cy="185" rx="28" ry="34" fill="#fff3e6"/>
+    <path d="M70 150 q8 6 0 12 M130 150 q-8 6 0 12" stroke="#e07a3f" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 발 -->
+  <ellipse cx="78" cy="223" rx="16" ry="10" fill="#fff3e6"/>
+  <ellipse cx="122" cy="223" rx="16" ry="10" fill="#fff3e6"/>
+  <!-- 팔 -->
+  <g class="cat-arm cat-arm-left">
+    <path d="M62 160 C40 150 32 130 36 118" fill="none" stroke="#f4a261" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="36" cy="116" r="9" fill="#fff3e6"/>
+  </g>
+  <g class="cat-arm cat-arm-right">
+    <path d="M138 160 C160 150 168 130 164 118" fill="none" stroke="#f4a261" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="164" cy="116" r="9" fill="#fff3e6"/>
+  </g>
+  <!-- 머리 -->
+  <g class="cat-head">
+    <path d="M52 62 L58 18 L88 46 Z" fill="#f4a261"/>
+    <path d="M60 52 L63 30 L78 45 Z" fill="#ffb3c6"/>
+    <path d="M148 62 L142 18 L112 46 Z" fill="#f4a261"/>
+    <path d="M140 52 L137 30 L122 45 Z" fill="#ffb3c6"/>
+    <ellipse cx="100" cy="80" rx="54" ry="46" fill="#f4a261"/>
+    <path d="M100 36 v14 M88 38 l3 11 M112 38 l-3 11" stroke="#e07a3f" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="100" cy="98" rx="26" ry="18" fill="#fff3e6"/>
+    <!-- 눈 -->
+    <g class="cat-eyes">
+      <ellipse cx="78" cy="78" rx="8" ry="10" fill="#3b2f4a"/>
+      <ellipse cx="122" cy="78" rx="8" ry="10" fill="#3b2f4a"/>
+      <circle cx="81" cy="74" r="3" fill="#fff"/>
+      <circle cx="125" cy="74" r="3" fill="#fff"/>
+    </g>
+    <!-- 볼터치 -->
+    <ellipse cx="64" cy="96" rx="9" ry="5" fill="#ff9eb5" opacity="0.7"/>
+    <ellipse cx="136" cy="96" rx="9" ry="5" fill="#ff9eb5" opacity="0.7"/>
+    <!-- 코와 입 -->
+    <path d="M95 91 h10 l-5 6 z" fill="#e0457f"/>
+    <path d="M100 97 q-6 8 -12 3 M100 97 q6 8 12 3" stroke="#3b2f4a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- 수염 -->
+    <g stroke="#3b2f4a" stroke-width="1.8" stroke-linecap="round" opacity="0.6">
+      <path d="M70 100 L44 96 M70 105 L45 108"/>
+      <path d="M130 100 L156 96 M130 105 L155 108"/>
+    </g>
+  </g>
+</svg>

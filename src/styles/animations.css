@@ -1,0 +1,336 @@
+/* =========================================================
+   레이아웃 & 무대
+   ========================================================= */
+.layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  gap: 1.5rem;
+}
+
+.header {
+  text-align: center;
+}
+
+.header h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.header p {
+  color: var(--muted);
+}
+
+.main {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.footer {
+  margin-top: auto;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.stage {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 1 / 1.1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 3rem;
+}
+
+.spotlight {
+  position: absolute;
+  inset: 5% 10% 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9), transparent 70%);
+}
+
+.cat {
+  position: relative;
+  z-index: 1;
+  width: 70%;
+  border-radius: 24px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.4s ease;
+}
+
+.cat:hover {
+  transform: scale(1.03);
+}
+
+.cat:active {
+  transform: scale(0.97);
+}
+
+.cat-figure,
+.cat-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.floor-shadow {
+  width: 45%;
+  height: 18px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: rgba(59, 47, 74, 0.18);
+  filter: blur(2px);
+}
+
+.stage-hint {
+  position: absolute;
+  bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* =========================================================
+   애니메이션: 공통 설정 (GPU 가속 속성 transform / opacity만 사용)
+   ========================================================= */
+.cat {
+  --beat: calc(0.8s / var(--speed, 1));
+}
+
+.cat-figure,
+.cat svg .cat-head,
+.cat svg .cat-arm,
+.cat svg .cat-tail,
+.cat svg .cat-body {
+  transform-box: fill-box;
+  will-change: transform;
+}
+
+.cat svg .cat-head { transform-origin: 50% 90%; }
+.cat svg .cat-arm-left { transform-origin: 90% 90%; }
+.cat svg .cat-arm-right { transform-origin: 10% 90%; }
+.cat svg .cat-tail { transform-origin: 0% 100%; }
+.cat-figure { transform-origin: 50% 100%; }
+
+/* 정지 상태: 애니메이션 일시 정지(현재 포즈 유지) */
+.cat.is-paused .cat-figure,
+.cat.is-paused svg * {
+  animation-play-state: paused !important;
+}
+
+/* 부위별 공통 동작 */
+.cat svg .cat-head { animation: head-bob var(--beat) ease-in-out infinite; }
+.cat svg .cat-arm-left { animation: arm-left var(--beat) ease-in-out infinite; }
+.cat svg .cat-arm-right { animation: arm-right var(--beat) ease-in-out infinite; }
+.cat svg .cat-tail { animation: tail-wag calc(var(--beat) * 0.75) ease-in-out infinite alternate; }
+.cat svg .cat-eyes { transform-box: fill-box; transform-origin: center; animation: blink calc(var(--beat) * 5) infinite; }
+
+/* 춤 종류별 전신 동작 */
+.dance-groove .cat-figure { animation: groove calc(var(--beat) * 2) ease-in-out infinite; }
+.dance-jump .cat-figure { animation: jump var(--beat) cubic-bezier(0.3, 0, 0.4, 1) infinite; }
+.dance-spin .cat-figure { animation: spin calc(var(--beat) * 3) ease-in-out infinite; }
+.dance-wiggle .cat-figure { animation: wiggle calc(var(--beat) * 0.5) ease-in-out infinite; }
+
+/* 점프할 땐 팔을 번쩍 */
+.dance-jump svg .cat-arm-left { animation-name: arm-left-up; }
+.dance-jump svg .cat-arm-right { animation-name: arm-right-up; }
+
+/* =========================================================
+   @keyframes
+   ========================================================= */
+@keyframes groove {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-18px) rotate(-8deg) translateY(-6px); }
+  50% { transform: translateX(0) rotate(0deg) scale(1.04, 0.96); }
+  75% { transform: translateX(18px) rotate(8deg) translateY(-6px); }
+}
+
+@keyframes jump {
+  0%, 100% { transform: translateY(0) scale(1.08, 0.9); }
+  15% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-60px) scale(0.95, 1.06); }
+  85% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg) scale(1); }
+  40% { transform: rotate(360deg) scale(1.1); }
+  50% { transform: rotate(360deg) scale(1.1) translateY(-14px); }
+  60%, 100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-6deg) scaleX(1); }
+  50% { transform: rotate(6deg) scaleX(1.05); }
+}
+
+@keyframes head-bob {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(4px); }
+}
+
+@keyframes arm-left {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-35deg); }
+}
+
+@keyframes arm-right {
+  0%, 100% { transform: rotate(-30deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes arm-left-up {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(-40deg); }
+}
+
+@keyframes arm-right-up {
+  0%, 100% { transform: rotate(-20deg); }
+  50% { transform: rotate(40deg); }
+}
+
+@keyframes tail-wag {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(14deg); }
+}
+
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+/* 음표 */
+.notes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.notes span {
+  position: absolute;
+  bottom: 40%;
+  font-size: 1.8rem;
+  color: var(--accent);
+  opacity: 0;
+}
+
+.notes span:nth-child(1) { left: 12%; }
+.notes span:nth-child(2) { left: 80%; color: #7a8cff; }
+.notes span:nth-child(3) { left: 22%; color: #ffb703; }
+.notes span:nth-child(4) { left: 70%; }
+
+.notes.is-playing span {
+  animation: note-float 2.4s ease-out infinite;
+}
+
+.notes.is-playing span:nth-child(2) { animation-delay: 0.6s; }
+.notes.is-playing span:nth-child(3) { animation-delay: 1.2s; }
+.notes.is-playing span:nth-child(4) { animation-delay: 1.8s; }
+
+@keyframes note-float {
+  0% { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-160px) rotate(25deg) scale(1.1); opacity: 0; }
+}
+
+/* =========================================================
+   컨트롤 UI
+   ========================================================= */
+.controls {
+  width: min(100%, 560px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(59, 47, 74, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+.play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 6px 16px rgba(224, 69, 127, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.play-btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+.play-btn:active { transform: translateY(0) scale(0.97); }
+.play-btn.is-playing { background: #6c5a80; box-shadow: 0 6px 16px rgba(59, 47, 74, 0.3); }
+
+.control-group {
+  width: 100%;
+  border: none;
+  text-align: center;
+}
+
+.control-group legend {
+  width: 100%;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.chip:hover { transform: translateY(-1px); border-color: #ffc2d6; }
+.chip.is-active { border-color: var(--accent); background: #fff0f5; font-weight: 700; }
+
+.shortcuts {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #ddd3e6;
+  font-family: inherit;
+  font-size: 0.75rem;
+}
+
+/* 모션 줄이기 설정 존중 */
+@media (prefers-reduced-motion: reduce) {
+  .cat,
+  .play-btn,
+  .chip {
+    transition: none;
+  }
+}

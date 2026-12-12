@@ -1,0 +1,45 @@
+/* 모바일 (~599px) */
+@media (max-width: 599px) {
+  .layout { padding: 1.25rem 0.75rem; gap: 1rem; }
+  .header p { font-size: 0.9rem; }
+  .stage { width: min(100%, 340px); padding-bottom: 2.5rem; }
+  .notes span { font-size: 1.4rem; }
+  .controls { padding: 1rem 0.75rem; }
+  .play-btn { width: 100%; justify-content: center; }
+  .chip { padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+  /* 터치 기기에서는 키보드 안내 숨김 */
+  .shortcuts { display: none; }
+}
+
+/* 태블릿 (600px ~ 1023px) */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .stage { width: min(100%, 400px); }
+}
+
+/* 데스크탑 (1024px~): 무대와 컨트롤을 좌우로 배치 */
+@media (min-width: 1024px) {
+  .layout { padding: 3rem 2rem; }
+  .main {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+  }
+  .stage { width: 440px; flex-shrink: 0; }
+  .controls { width: 400px; }
+}
+
+/* 가로로 누운 낮은 화면(모바일 가로모드) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .layout { padding: 0.75rem; gap: 0.5rem; }
+  .header p { display: none; }
+  .main { flex-direction: row; gap: 1rem; }
+  .stage { width: 260px; }
+}
+
+/* 마우스 호버가 없는 터치 기기: hover 효과 제거 */
+@media (hover: none) {
+  .cat:hover,
+  .chip:hover,
+  .play-btn:hover { transform: none; }
+}
